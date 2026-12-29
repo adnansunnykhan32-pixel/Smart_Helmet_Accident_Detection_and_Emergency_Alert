@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 210" fill="none">
+  <defs>
+    <marker id="flowArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 7 4 0 8" stroke="#4CE0C1" stroke-width="1.3"/></marker>
+  </defs>
+  <path d="M185 103h81m160 0h82m160 0h82" stroke="#4CE0C1" stroke-width="1.6" stroke-dasharray="5 6" marker-end="url(#flowArrow)"/>
+  <g font-family="DM Sans,sans-serif">
+    <rect x="18" y="40" width="167" height="126" rx="8" fill="#11262F" stroke="#385C61"/>
+    <circle cx="53" cy="76" r="19" fill="#173B3D"/><path d="m53 64 1 13 10 5" stroke="#4CE0C1" stroke-width="2" stroke-linecap="round"/>
+    <text x="82" y="72" fill="#4CE0C1" font-family="DM Mono,monospace" font-size="9">01 / SENSE</text>
+    <text x="35" y="123" fill="#E8F0EF" font-weight="700" font-size="13">Motion event</text><text x="35" y="144" fill="#90A5A9" font-size="10">Impact or rotation</text>
+    <rect x="266" y="40" width="160" height="126" rx="8" fill="#11262F" stroke="#735D42"/>
+    <circle cx="301" cy="76" r="19" fill="#3C3327"/><path d="M301 64v13l9 6" stroke="#FFBC70" stroke-width="2" stroke-linecap="round"/>
+    <text x="329" y="72" fill="#FFBC70" font-family="DM Mono,monospace" font-size="9">02 / CHECK</text>
+    <text x="283" y="123" fill="#E8F0EF" font-weight="700" font-size="13">Ask the rider</text><text x="283" y="144" fill="#90A5A9" font-size="10">Cancelable countdown</text>
+    <rect x="508" y="40" width="160" height="126" rx="8" fill="#11262F" stroke="#385C61"/>
+    <circle cx="543" cy="76" r="19" fill="#173B3D"/><path d="M543 63c-7 0-12 5-12 12 0 8 12 18 12 18s12-10 12-18c0-7-5-12-12-12Z" stroke="#4CE0C1" stroke-width="1.6"/><circle cx="543" cy="75" r="3" stroke="#4CE0C1"/>
+    <text x="571" y="72" fill="#4CE0C1" font-family="DM Mono,monospace" font-size="9">03 / LOCATE</text>
+    <text x="525" y="123" fill="#E8F0EF" font-weight="700" font-size="13">Prepare context</text><text x="525" y="144" fill="#90A5A9" font-size="10">Permissioned phone GPS</text>
+    <rect x="750" y="40" width="172" height="126" rx="8" fill="#11262F" stroke="#735D42"/>
+    <circle cx="785" cy="76" r="19" fill="#3C3327"/><path d="M778 76h14m-7-7v14" stroke="#FFBC70" stroke-width="2" stroke-linecap="round"/>
+    <text x="813" y="72" fill="#FFBC70" font-family="DM Mono,monospace" font-size="9">04 / NOTIFY</text>
+    <text x="767" y="123" fill="#E8F0EF" font-weight="700" font-size="13">Contact preview</text><text x="767" y="144" fill="#90A5A9" font-size="10">Confirm or timeout policy</text>
+  </g>
+  <text x="18" y="193" fill="#70878C" font-family="DM Mono,monospace" font-size="8" letter-spacing=".8">PROPOSED SEQUENCE · LOCATION ACCESS AND DELIVERY ARE NOT IMPLEMENTED IN THIS DEMO</text>
+</svg>

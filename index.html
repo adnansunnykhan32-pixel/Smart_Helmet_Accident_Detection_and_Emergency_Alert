@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#08131c">
+    <meta name="description" content="A portfolio-ready concept for a smart helmet accident detection and emergency alert system, with a working hardware-free simulation.">
+    <title>Sentinel — Smart Helmet Safety System</title>
+    <link rel="icon" href="assets/images/helmet-mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Sentinel home">
+        <img src="assets/images/helmet-mark.svg" alt="" width="34" height="34">
+        <span>SENTINEL<span class="brand-dot">.</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
+      <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
+        <a href="#system">The system</a>
+        <a href="#simulation">Live demo</a>
+        <a href="#architecture">Architecture</a>
+        <a class="nav-cta" href="README.md">Project notes <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero section-wrap" id="top">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> CONNECTED RIDER SAFETY · CONCEPT PROTOTYPE</div>
+          <h1>Every ride.<br><span>More protected.</span></h1>
+          <p class="hero-lede">A connected helmet concept that watches for a severe impact or unusual rotation—and gives a rider a moment to call for help.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#simulation">Try the simulation <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="#system">Explore the system <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-note"><span class="note-icon">i</span> An interactive concept demo. No physical sensors, GPS, or messages are connected.</div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of the Sentinel smart helmet">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="art-label label-top"><span class="label-line"></span> IMPACT SENSING</div>
+          <div class="art-label label-bottom"><span class="label-line"></span> RIDER-FIRST RESPONSE</div>
+          <img class="helmet-art" src="assets/images/smart-helmet.svg" alt="Original illustration of a graphite and teal smart motorcycle helmet">
+          <div class="sensor-chip chip-a"><span></span> IMU / 6-AXIS</div>
+          <div class="sensor-chip chip-b"><span></span> BLE LINK</div>
+        </div>
+        <div class="hero-bottom">
+          <span>DESIGNED FOR THE MOMENT THAT MATTERS</span>
+          <span class="scroll-hint">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span>
+        </div>
+      </section>
+
+      <section class="signal-strip" aria-label="Concept system summary">
+        <div><span class="strip-number">01</span><span>Sense motion</span></div>
+        <span class="strip-arrow" aria-hidden="true">→</span>
+        <div><span class="strip-number">02</span><span>Check for a crash</span></div>
+        <span class="strip-arrow" aria-hidden="true">→</span>
+        <div><span class="strip-number">03</span><span>Give rider a choice</span></div>
+        <span class="strip-arrow" aria-hidden="true">→</span>
+        <div><span class="strip-number">04</span><span>Share location*</span></div>
+        <small>*Proposed behavior; not connected in this demo.</small>
+      </section>
+
+      <section class="section section-wrap" id="system">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow">01 / THE SYSTEM</div>
+            <h2>Safety that starts<br>with a signal.</h2>
+          </div>
+          <p>A helmet-mounted motion sensor can provide useful context after a sudden event. Sentinel explores how that signal might become a calm, rider-controlled response—not a black box that claims certainty.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card feature-card-wide reveal">
+            <div class="feature-copy">
+              <span class="card-index">01 — EQUIPMENT</span>
+              <h3>A familiar fit.<br>A smarter layer.</h3>
+              <p>A proposed six-axis IMU sits securely inside the shell, measuring acceleration and angular velocity. A low-power controller evaluates motion and can relay an event to a paired phone.</p>
+              <a class="text-link" href="assets/images/sensor-layout.svg">View sensor placement <span aria-hidden="true">↗</span></a>
+            </div>
+            <img class="feature-illustration sensor-illustration" src="assets/images/sensor-layout.svg" alt="Cutaway drawing showing a six-axis motion sensor and controller inside the helmet">
+          </article>
+          <article class="feature-card reveal">
+            <div class="card-icon icon-teal" aria-hidden="true">⌁</div>
+            <span class="card-index">02 — DETECTION</span>
+            <h3>Two signals.<br>One decision.</h3>
+            <p>Acceleration and rotation are checked together. Thresholds shown here are illustrative starting points—not validated crash criteria.</p>
+            <div class="mini-readout"><span class="readout-dot"></span><span>ACCEL + GYRO</span><span class="mono">6 AXIS</span></div>
+          </article>
+          <article class="feature-card reveal">
+            <div class="card-icon icon-amber" aria-hidden="true">⌖</div>
+            <span class="card-index">03 — RESPONSE</span>
+            <h3>Human in<br>the loop.</h3>
+            <p>A proposed phone alert starts a cancellation window. The rider can dismiss a false alarm before contacts are notified.</p>
+            <div class="mini-readout"><span class="readout-dot amber-dot"></span><span>RIDER CHECK-IN</span><span class="mono">12 SEC</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-muted">
+        <div class="section-wrap">
+          <div class="section-heading reveal">
+            <div><div class="eyebrow">02 / MOTION MODEL</div><h2>Read the movement,<br>not just the moment.</h2></div>
+            <p>A real design would combine calibration, filtering, event duration, and context. This concept uses simple, transparent thresholds so the interaction can be explored without hardware.</p>
+          </div>
+          <div class="motion-panel reveal">
+            <div class="motion-copy">
+              <div class="eyebrow">SENSOR STORY / CONCEPT</div>
+              <h3>Acceleration meets orientation.</h3>
+              <p>The accelerometer responds to changes in linear motion; the gyroscope tracks angular velocity. A sharp spike or a rapid orientation change can raise a review prompt.</p>
+              <div class="legend"><span><i class="legend-line teal-line"></i>Acceleration</span><span><i class="legend-line amber-line"></i>Angular rate</span></div>
+            </div>
+            <img src="assets/diagrams/motion-signal.svg" alt="Conceptual accelerometer and gyroscope signal plots with illustrative event thresholds">
+            <div class="chart-footnote">ILLUSTRATIVE SIGNALS · NOT MEASURED DATA</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-wrap" id="simulation">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">03 / INTERACTIVE DEMO</div><h2>Take the system<br>for a test ride.</h2></div>
+          <p>Trigger a sample event and follow it from motion reading to rider check-in. All values, coordinates, and notifications below are generated in your browser.</p>
+        </div>
+        <div class="simulator reveal" id="simulator">
+          <div class="sim-topbar">
+            <div><span class="live-dot"></span><span class="mono">SENSOR SIMULATOR</span></div>
+            <span class="sim-badge">SIMULATED · NO HARDWARE</span>
+          </div>
+          <div class="sim-grid">
+            <div class="sim-telemetry">
+              <div class="telemetry-heading"><span>LIVE TELEMETRY</span><span class="mono" id="sim-time">--:--:--</span></div>
+              <div class="metric-card">
+                <div class="metric-label"><span>LINEAR ACCELERATION</span><span class="metric-unit">g</span></div>
+                <div class="metric-value"><strong id="accel-value">0.98</strong><span>g</span></div>
+                <div class="meter"><div class="meter-fill" id="accel-meter"></div><i class="threshold-mark"></i></div>
+                <div class="metric-range"><span>0</span><span>Illustrative trigger: 3.2 g</span><span>5 g</span></div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label"><span>ANGULAR CHANGE</span><span class="metric-unit">deg</span></div>
+                <div class="metric-value"><strong id="rotation-value">2.4</strong><span>°</span></div>
+                <div class="meter meter-amber"><div class="meter-fill" id="rotation-meter"></div><i class="threshold-mark"></i></div>
+                <div class="metric-range"><span>0</span><span>Illustrative trigger: 65°</span><span>120°</span></div>
+              </div>
+              <div class="sensor-status"><span class="status-pip"></span><span id="sensor-status-text">Motion within sample range</span></div>
+              <div class="sim-actions">
+                <button class="button button-sim button-primary" type="button" data-scenario="impact">Simulate impact <span aria-hidden="true">↗</span></button>
+                <button class="button button-sim button-outline" type="button" data-scenario="rotation">Simulate rotation <span aria-hidden="true">↗</span></button>
+              </div>
+              <button class="reset-button" type="button" id="reset-sim">Reset simulation</button>
+            </div>
+            <div class="sim-response">
+              <div class="response-header"><span>RESPONSE FLOW</span><span class="mono" id="response-step">STANDBY</span></div>
+              <div class="flow-track" aria-label="Event response stages">
+                <div class="flow-step is-current" data-step="detect"><span class="flow-number">01</span><span>Motion event</span></div>
+                <div class="flow-connector"></div>
+                <div class="flow-step" data-step="check"><span class="flow-number">02</span><span>Rider check-in</span></div>
+                <div class="flow-connector"></div>
+                <div class="flow-step" data-step="notify"><span class="flow-number">03</span><span>Alert preview</span></div>
+              </div>
+              <div class="response-card" id="response-card" aria-live="polite">
+                <div class="response-icon" id="response-icon" aria-hidden="true">⌁</div>
+                <div class="response-content">
+                  <span class="response-kicker" id="response-kicker">SYSTEM READY</span>
+                  <h3 id="response-title">Rider status is clear</h3>
+                  <p id="response-description">Choose a scenario to see how an event could move through the system.</p>
+                </div>
+              </div>
+              <div class="countdown-wrap" id="countdown-wrap" hidden>
+                <div class="countdown-label"><span>TIME TO CANCEL</span><span class="mono"><b id="countdown-value">12</b> SEC</span></div>
+                <div class="countdown-bar"><span id="countdown-bar"></span></div>
+              </div>
+              <div class="demo-location">
+                <div class="location-top"><span class="location-pin" aria-hidden="true">⌖</span><div><span>DEMO LOCATION</span><strong>Simulated GPS point</strong></div><span class="sim-tag">SIM</span></div>
+                <div class="coordinates mono">37.7749° N <span>/</span> 122.4194° W</div>
+                <div class="map-preview"><img src="assets/diagrams/location-map.svg" alt="" aria-hidden="true"><span class="map-note">Illustrative map graphic · not a live map</span></div>
+              </div>
+              <div class="alert-preview" id="alert-preview" hidden>
+                <div class="alert-phone-icon" aria-hidden="true">!</div>
+                <div><span class="response-kicker">LOCAL PREVIEW · NOT SENT</span><strong id="alert-title">Emergency contact message</strong><p id="alert-message">A simulated alert will appear here.</p></div>
+              </div>
+              <div class="response-actions" id="response-actions" hidden>
+                <button class="button button-cancel" id="cancel-event" type="button">I'm okay — cancel</button>
+                <button class="button button-confirm" id="confirm-event" type="button">Confirm emergency</button>
+              </div>
+            </div>
+          </div>
+          <div class="sim-disclaimer"><span aria-hidden="true">ⓘ</span> This is a local simulation. It does not read hardware, request device location, or send SMS, calls, or push notifications.</div>
+        </div>
+        <aside class="app-preview reveal">
+          <div class="app-preview-copy">
+            <div class="eyebrow">COMPANION APP / CONCEPT</div>
+            <h3>A clear prompt.<br>A deliberate choice.</h3>
+            <p>A proposed rider check-in should make the event, sample location, and cancel action easy to understand—even under stress.</p>
+            <span class="app-preview-note">ILLUSTRATIVE SCREEN · SIMULATED DATA · NO MESSAGE SENT</span>
+          </div>
+          <img src="assets/images/phone-alert.svg" alt="Original smartphone concept screen showing a simulated impact check-in, sample coordinates, and an I'm okay cancel action">
+        </aside>
+      </section>
+
+      <section class="section section-dark" id="architecture">
+        <div class="section-wrap">
+          <div class="section-heading reveal">
+            <div><div class="eyebrow">04 / SYSTEM ARCHITECTURE</div><h2>From helmet<br>to helping hand.</h2></div>
+            <p>In a future implementation, the helmet would detect and relay an event; a paired mobile app would request current location, show a cancellation timer, and—only after confirmation or timeout—prepare a contact notification.</p>
+          </div>
+          <figure class="architecture-figure reveal">
+            <img src="assets/diagrams/system-architecture.svg" alt="Architecture diagram linking the helmet IMU and microcontroller to a phone application, GPS location, and emergency contacts">
+            <figcaption>Proposed data flow · dotted connections depend on future hardware and app implementation</figcaption>
+          </figure>
+          <div class="architecture-notes">
+            <div><span class="note-index">A</span><strong>Sense locally</strong><p>IMU sample → filtered event candidate</p></div>
+            <div><span class="note-index">B</span><strong>Pair securely</strong><p>Low-energy link → companion app</p></div>
+            <div><span class="note-index">C</span><strong>Ask, then act</strong><p>Permissioned location → rider check-in → contact alert</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-wrap" id="hardware">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow">05 / BUILDING BLOCKS</div><h2>Designed as a<br>system, not a sensor.</h2></div>
+          <p>The following parts describe a possible prototype bill of materials. Component selection, mounting, power, and safety integration require engineering validation before any road use.</p>
+        </div>
+        <div class="hardware-list">
+          <article class="hardware-item reveal"><span class="hardware-code">01</span><div class="hardware-symbol">⌁</div><div><h3>6-axis IMU</h3><p>Accelerometer + gyroscope for motion samples</p></div><span class="hardware-type">SENSING</span></article>
+          <article class="hardware-item reveal"><span class="hardware-code">02</span><div class="hardware-symbol">◈</div><div><h3>Low-power MCU</h3><p>Sampling, filtering, and event logic</p></div><span class="hardware-type">PROCESSING</span></article>
+          <article class="hardware-item reveal"><span class="hardware-code">03</span><div class="hardware-symbol">⌁</div><div><h3>BLE radio</h3><p>Proposed short-range helmet-to-phone link</p></div><span class="hardware-type">CONNECTIVITY</span></article>
+          <article class="hardware-item reveal"><span class="hardware-code">04</span><div class="hardware-symbol">▱</div><div><h3>Protected power</h3><p>Battery, charging circuit, and power monitoring</p></div><span class="hardware-type">POWER</span></article>
+          <article class="hardware-item reveal"><span class="hardware-code">05</span><div class="hardware-symbol">▣</div><div><h3>Mobile application</h3><p>Permissions, rider check-in, and contact workflow</p></div><span class="hardware-type">INTERFACE</span></article>
+        </div>
+      </section>
+
+      <section class="section section-muted" id="future">
+        <div class="section-wrap future-layout">
+          <div class="reveal"><div class="eyebrow">06 / NEXT MILESTONES</div><h2>Thoughtful by<br>design. Better<br>with evidence.</h2></div>
+          <div class="future-content reveal">
+            <p>Accident detection is a safety-critical problem. A credible next version would start with controlled, non-road testing and careful review—not promises based on a browser demo.</p>
+            <div class="milestone"><span>01</span><div><strong>Bench validation</strong><p>Log real sensor data in controlled drop and rotation tests; document false positives and missed events.</p></div><span class="milestone-arrow">↗</span></div>
+            <div class="milestone"><span>02</span><div><strong>Companion app prototype</strong><p>Pairing, permission-first location, accessible countdown, and local contact preview.</p></div><span class="milestone-arrow">↗</span></div>
+            <div class="milestone"><span>03</span><div><strong>Privacy & safety review</strong><p>Threat model, data minimization, battery fail-safe, and qualified helmet integration review.</p></div><span class="milestone-arrow">↗</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing section-wrap">
+        <div class="closing-orb" aria-hidden="true"></div>
+        <div class="eyebrow">SENTINEL / CONCEPT PROJECT</div>
+        <h2>Make the next<br>signal count.</h2>
+        <p>A practical exploration of connected rider safety—clearly a prototype, open to careful iteration.</p>
+        <a class="button button-primary" href="#simulation">Explore the demo <span aria-hidden="true">↑</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer section-wrap">
+      <a class="brand footer-brand" href="#top"><img src="assets/images/helmet-mark.svg" alt="" width="28" height="28"><span>SENTINEL<span class="brand-dot">.</span></span></a>
+      <p>Concept prototype · No real emergency service or device connection</p>
+      <a class="footer-link" href="README.md">Documentation <span aria-hidden="true">↗</span></a>
+      <span class="copyright">© <span id="year"></span> Sentinel project</span>
+    </footer>
+  </body>
+</html>
