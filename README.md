@@ -1,3 +1,10 @@
+## 🎥 Project Demonstration
+
+Watch our Sentinel Smart Helmet project demonstration:
+
+https://github.com/user-attachments/assets/0f2875aa-8b26-41ed-912b-a7d25764e3f5
+
+
 # Sentinel — Smart Helmet Accident Detection & Emergency Alert
 
 > **Portfolio concept and browser simulation.** This repository does not connect to physical sensors, acquire live GPS, transmit SMS/calls, or contact emergency services. It is not a certified safety product and must not be relied on while riding.
